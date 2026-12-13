@@ -1,6 +1,6 @@
 # Technical Documentation – Praxis Zeiterfassung
 
-Version 1.1 · November 2026 · Author: Ario Samani
+Version 1.2 · December 2026 · Author: Ario Samani
 
 This document describes how the staff time-tracking app for *Internistische Praxis Linda Pars Pour* (Hamburg) is built, how it calculates working time, and how to deploy, operate and maintain it. For step-by-step instructions for staff and the practice lead, see the German user manual: [Benutzerhandbuch](Benutzerhandbuch.md).
 
@@ -191,7 +191,11 @@ The Excel files are built with xlsx-js-style; print setup and the logo drawing a
 4. Complete the first setup (admin PIN), add employees, and save a first backup.
 
 ### Updating
-Upload the changed files to the repository. Bump the cache name in `sw.js` (`praxis-zeit-v1` → `v2`, …) so devices load the new version. Data on the device is not affected by updates.
+1. Change `APP_VER` in `index.html` and the version in `version.json` to the same new number.
+2. Bump the cache name in `sw.js` (`praxis-zeit-v3` → `v4`, …).
+3. Upload the changed files to the repository.
+
+Since v1.2, installed devices check `version.json` once a day from 10:00 (and at startup; a check before 10:00 does not count as the daily check). When the number differs from the running `APP_VER`, the app reloads itself as soon as the stamping board has been idle for one minute and no dialog is open, at most once per new version and browser session. The service worker skips the cache for `version.json` and revalidates app files with the server (`cache: no-cache`), so a reload always gets the current files when online. The admin can also run **Settings → Check for updates now**. Data on the device is not affected by updates.
 
 ---
 
@@ -228,6 +232,7 @@ Tested in Chromium (desktop and tablet viewport sizes). Designed for current Chr
 | `index.html` | Complete app (UI, logic, embedded logo) |
 | `manifest.json` | PWA metadata (name, icons, colors) |
 | `sw.js` | Service worker for offline use |
+| `version.json` | Current version number, read by the daily update check |
 | `xlsx.min.js` | Excel export library |
 | `jspdf.umd.min.js`, `jspdf.plugin.autotable.min.js` | PDF export libraries |
 | `logo.png`, `icon-192.png`, `icon-512.png` | Practice logo and app icons |
@@ -239,5 +244,6 @@ Tested in Chromium (desktop and tablet viewport sizes). Designed for current Chr
 
 | Version | Changes |
 |---|---|
+| 1.2 | Daily automatic update check at 10:00 with reload when the board is idle; version shown on the board and in Settings; manual update check button |
 | 1.1 | Employees can choose the clock time when stamping (requested by the practice); chosen times are marked for the admin and noted in reports; setting to switch it off |
 | 1.0 | First release |

@@ -2,7 +2,7 @@
 
 **Internistische Praxis Linda Pars Pour** · Frohmestraße 29-33, 22457 Hamburg
 
-Version 1.1 · November 2026
+Version 1.2 · Dezember 2026
 
 ---
 
@@ -441,7 +441,14 @@ Zeigt die letzten Korrekturen mit Zeitpunkt, Person, Tag, vorher, nachher und Gr
 ### 13.5 Alle Daten löschen
 Entfernt alle Mitarbeitenden, Zeiten und Anträge vom Gerät. Zur Sicherheit zweimal klicken. **Vorher eine Sicherung speichern.**
 
-### 13.6 Sprache
+### 13.6 Version und Updates
+Die installierte Version steht unten auf der Stempeltafel und unter **Einstellungen → Version und Updates**.
+
+Die App sucht **jeden Tag ab 10:00 Uhr** einmal nach einer neuen Version. Ist der Computer um 10 Uhr aus, passiert das beim ersten Start danach. Wird eine neue Version gefunden, lädt die App sie automatisch neu, sobald die Stempeltafel eine Minute lang nicht benutzt wird. Niemand wird beim Stempeln unterbrochen, und die Daten bleiben erhalten.
+
+Mit **Jetzt nach Updates suchen** lässt sich die Prüfung jederzeit von Hand starten.
+
+### 13.7 Sprache
 Oben rechts **DE** oder **EN** wählen. Die Berichte bleiben auf Deutsch.
 
 ![Englische Ansicht](screenshots/19-english.png)
@@ -478,6 +485,7 @@ Oben rechts **DE** oder **EN** wählen. Die Berichte bleiben auf Deutsch.
 | Verwaltungs-PIN vergessen | Es gibt keinen Generalschlüssel in der App. Bitte den Entwickler (Ario Samani) kontaktieren: Die PIN kann technisch zurückgesetzt werden, ohne dass Daten verloren gehen. |
 | Excel/PDF wird nicht gespeichert | Download-Ordner des Geräts prüfen. Beim ersten Download ggf. die Erlaubnis im Browser bestätigen. |
 | Falsche Feiertage | **Einstellungen → Bundesland** prüfen. |
+| Neue Funktion fehlt / alte Version | Version unten auf der Stempeltafel prüfen. **Einstellungen → Jetzt nach Updates suchen** drücken, oder die App schließen, wieder öffnen und **Strg+F5** drücken. Die Adresse muss `ario-ghs.github.io/praxis-zeiterfassung` sein, keine gespeicherte Datei. |
 | Uhrzeit stimmt nicht | Datum und Uhrzeit des Geräts in den Systemeinstellungen prüfen (automatische Uhrzeit aktivieren). |
 
 ---
