@@ -129,6 +129,7 @@ const today=()=>keyOf(new Date());
 
 /* ---------- state ---------- */
 const blank=()=>({ui:'de',settings:{practice:'Internistische Praxis Linda Pars Pour',address:'Frohmestraße 29-33, 22457 Hamburg',state:'HH',adminHash:'',empTimeout:30,adminTimeout:180,lastBackup:0,manualTime:true},emps:{},days:{},reqs:[],audit:[]});
+const APP_VER='1.2';
 let S=blank(),mode='home',empId=null,adminTab='overview',month=today().slice(0,7),repEmp=null,idle=null,swReg=null;
 const T=(de,en)=>S.ui==='en'?en:de;
 const LOC=()=>S.ui==='en'?'en-GB':'de-DE';
@@ -307,7 +308,7 @@ function renderHome(){
    ${list.length?`<div class="board">${list.map(e=>{const[s,l]=status(e.id);return `<button class="tile ${s}" data-emp="${e.id}">${avatar(e)}<span class="nm">${esc(fullName(e))}</span><span class="role">${esc(e.role||'')}</span><span class="pill ${s==='abs'?'':s}">${esc(l)}</span></button>`}).join('')}</div>`
    :`<section class="card"><h2>${T('Noch keine Mitarbeitenden','No staff yet')}</h2><p>${T('Bitte in der Verwaltung Mitarbeitende anlegen.','Please add staff in the admin area.')}</p></section>`}
    ${S.settings.demo?`<p class="note">${T('Demo-Modus: PINs 1111, 2222, 3333, 4444 · Verwaltung 0000','Demo mode: PINs 1111, 2222, 3333, 4444 · Admin 0000')}</p>`:''}
-   <p class="foot">${esc(S.settings.practice)} · ${T('Alle Daten werden nur auf diesem Gerät gespeichert.','All data is stored on this device only.')}</p>`;
+   <p class="foot">${esc(S.settings.practice)} · ${T('Alle Daten werden nur auf diesem Gerät gespeichert.','All data is stored on this device only.')} · ${T('Version','Version')} ${APP_VER}</p>`;
 }
 
 /* ---------- employee panel ---------- */
@@ -503,12 +504,15 @@ function aSettings(){
    <div class="f"><label for="c-t">${T('Automatisch zurück zur Tafel nach (Sek.)','Back to board after (sec)')}</label><input id="c-t" type="number" min="10" max="300" value="${st.empTimeout}"></div></div>
    <label class="row" style="gap:8px;margin:4px 0 12px"><input type="checkbox" id="c-man" style="width:20px;min-height:20px"${st.manualTime?' checked':''}> ${T('Mitarbeitende dürfen die Uhrzeit beim Stempeln selbst wählen (Abweichungen werden markiert)','Employees may choose the time when stamping (differences are marked)')}</label>
    <button class="btn pri sm" id="c-save">${T('Speichern','Save')}</button></section>
+   <section class="card"><h2>${T('Version und Updates','Version and updates')}</h2><p>${T('Installierte Version','Installed version')}: <b>${APP_VER}</b>. ${T('Die App sucht jeden Tag ab 10:00 Uhr nach einer neuen Version und lädt sie automatisch, wenn die Tafel nicht benutzt wird.','The app checks for a new version every day from 10:00 and loads it automatically while the board is not in use.')}</p>
+   <button class="btn sm" id="c-upd">${T('Jetzt nach Updates suchen','Check for updates now')}</button></section>
    <section class="card"><h2>${T('Verwaltungs-PIN ändern','Change admin PIN')}</h2><div class="g2"><div class="f"><label for="c-p1">${T('Neue PIN','New PIN')}</label><input id="c-p1" type="password" inputmode="numeric" maxlength="4"></div><div class="f"><label for="c-p2">${T('Wiederholen','Repeat')}</label><input id="c-p2" type="password" inputmode="numeric" maxlength="4"></div></div><button class="btn sm" id="c-pin">${T('PIN ändern','Change PIN')}</button></section>
    <section class="card"><h2>${T('Sicherung','Backup')}</h2><p>${T('Alle Daten liegen nur auf diesem Gerät. Bitte regelmäßig (z. B. wöchentlich) eine Sicherung auf einem USB-Stick oder Praxis-Laufwerk speichern.','All data is stored on this device only. Please save a backup regularly (e.g. weekly) to a USB stick or practice drive.')}</p>
    <div class="row"><button class="btn pri sm" id="c-bk">${T('Sicherung speichern','Save backup')}</button><label class="btn sm" style="display:inline-flex;align-items:center;cursor:pointer">${T('Sicherung laden','Load backup')}<input type="file" id="c-rs" accept=".json" hidden></label></div>
    <p class="note">${T('Letzte Sicherung: ','Last backup: ')}${st.lastBackup?new Date(st.lastBackup).toLocaleString(LOC()):T('noch keine','none yet')}</p></section>
    <section class="card"><h2>${T('Änderungsprotokoll','Change log')}</h2>${S.audit.length?`<div class="scroll"><table><thead><tr><th>${T('Zeitpunkt','When')}</th><th>${T('Mitarbeitende','Staff')}</th><th>${T('Tag','Day')}</th><th>${T('Vorher','Before')}</th><th>${T('Nachher','After')}</th><th>${T('Grund','Reason')}</th></tr></thead><tbody>${S.audit.slice(0,60).map(a=>`<tr><td class="num">${new Date(a.ts).toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(S.emps[a.emp]?fullName(S.emps[a.emp]):'?')}</td><td class="num">${fmtD(a.date)}</td><td>${esc(a.before)}</td><td>${esc(a.after)}</td><td>${esc(a.reason)}</td></tr>`).join('')}</tbody></table></div>`:`<p>${T('Noch keine Änderungen.','No changes yet.')}</p>`}</section>
    <section class="card"><h2>${T('Alle Daten löschen','Delete all data')}</h2><p>${T('Löscht Mitarbeitende, Zeiten und Anträge auf diesem Gerät. Vorher eine Sicherung speichern!','Deletes staff, times and requests on this device. Save a backup first!')}</p><button class="btn bad sm" id="c-wipe">${T('Alles löschen','Delete everything')}</button></section>`;
+  $('c-upd').onclick=async()=>{const v=await checkUpdate(true);if(v){toast(T('Neue Version '+v+' wird geladen …','Loading new version '+v+' …'));setTimeout(()=>location.reload(),1500)}else toast(T('Die App ist aktuell (Version '+APP_VER+').','The app is up to date (version '+APP_VER+').'))};
   $('c-save').onclick=()=>{st.practice=$('c-n').value.trim()||st.practice;st.address=$('c-a').value.trim();st.state=$('c-s').value;st.empTimeout=Math.max(10,+$('c-t').value||30);st.manualTime=$('c-man').checked;save();render();toast(T('Gespeichert','Saved'))};
   $('c-pin').onclick=async()=>{const a=$('c-p1').value;if(!/^\d{4}$/.test(a)||a!==$('c-p2').value){toast(T('PINs prüfen (4 Ziffern, gleich)','Check PINs (4 digits, matching)'));return}st.adminHash=await hash('admin:'+a);st.demo=false;save();render();toast(T('PIN geändert','PIN changed'))};
   $('c-bk').onclick=()=>{st.lastBackup=Date.now();save();saveFile('Zeiterfassung_Sicherung_'+today()+'.json',new Blob([JSON.stringify(S)],{type:'application/json'}));render();toast(T('Sicherung gespeichert','Backup saved'))};
@@ -671,7 +675,20 @@ load();$('logo').src=LOGO;
 mode=S.settings.adminHash?'home':'setup';render();
 setInterval(()=>{tick();if(mode==='home'&&!$('dlg').classList.contains('on'))renderHome()},20000);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r}).catch(()=>{})}
+/* ---------- daily update check (10:00) ---------- */
+let newVer=null,lastUse=Date.now();
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastUse=Date.now()},{capture:true,passive:true}));
+async function checkUpdate(manual){if(location.protocol!=='https:')return null;
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+    if(new Date().getHours()>=10)localStorage.setItem('pz-lastcheck',today());if(swReg)swReg.update().catch(()=>{});
+    if(j&&j.v&&j.v!==APP_VER){newVer=j.v;return j.v}}catch(e){}return null}
+function applyUpdate(){const k='pz-reload-'+newVer;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+  toast(T('Neue Version '+newVer+' wird geladen …','Loading new version '+newVer+' …'));setTimeout(()=>location.reload(),1500)}
+function updateTick(){const n=new Date();
+  if(n.getHours()>=10&&localStorage.getItem('pz-lastcheck')!==today())checkUpdate();
+  if(newVer&&mode==='home'&&!$('dlg').classList.contains('on')&&Date.now()-lastUse>60000)applyUpdate()}
+checkUpdate();setInterval(updateTick,60000);
 }
 </script>
 </body>

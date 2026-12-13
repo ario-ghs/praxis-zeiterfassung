@@ -44,11 +44,13 @@ On first start, choose **Mit Demo-Daten starten** to try the app with four sampl
 | `manifest.json`, `sw.js` | Installable app and offline support |
 | `xlsx.min.js` | Excel export ([xlsx-js-style](https://github.com/gitbrent/xlsx-js-style), Apache-2.0) |
 | `jspdf.umd.min.js`, `jspdf.plugin.autotable.min.js` | PDF export ([jsPDF](https://github.com/parallax/jsPDF), [jsPDF-AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable), MIT) |
+| `version.json` | Current version number for the daily update check |
 | `logo.png`, `icon-192.png`, `icon-512.png` | Practice logo and app icons |
 | `docs/` | User manual, technical documentation and screenshots |
 
 ## Changelog
 
+- **v1.2:** the app checks for a new version every day from 10:00 and reloads itself when the stamping board is idle, so the practice PC no longer stays on an old version. The version is shown on the board and in Settings, with a manual "check for updates" button.
 - **v1.1:** at the practice's request, employees can choose the clock time (hour and minute) when stamping. Chosen times are marked (✎) in the admin area, explained in the edit dialog and noted in the Excel/PDF reports. New setting to switch the feature off. User manual and documentation updated.
 - **v1.0:** first release.
 
